@@ -385,7 +385,7 @@
 
         @media (max-width: 768px) {
             .hamburger-btn { display: flex; }
-            .desktop-nav { display: none; }
+            .desktop-nav { display: none !important; }
         }
 
         .noise-overlay {
@@ -468,6 +468,36 @@
         }
         .shot-link { display: block; cursor: zoom-in; }
         .shot-link:hover .shot { border-color: var(--accent-cyan); }
+        .view-hidden { display: none !important; }
+        [id] { scroll-margin-top: 90px; }
+        .nav-link.active { color: var(--accent-cyan); }
+        .nav-link.active::after { width: 100%; }
+        .home-tile:hover h3 { color: var(--accent-cyan); }
+        /* cards: equal height per row, footer pinned to the bottom */
+        .sys-grid > .card, #projects .card.project-item:not(.hidden) { display: flex; flex-direction: column; }
+        .sys-grid > .card > :last-child, #projects .card.project-item > :last-child { margin-top: auto; }
+        /* screenshot cards first so rows pair up; a lone text card spans the row */
+        #projects .grid > .card:has(.shot) { order: -1; }
+        .sys-grid > .card:last-child:nth-child(odd):not(:has(.shot)) { grid-column: 1 / -1; }
+        .group-title { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-muted); margin: 3rem 0 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
+        .group-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+        .group-title span { color: var(--accent-cyan); }
+        .jump-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .repo-search { width: 100%; max-width: 28rem; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; color: var(--fg-primary); font-size: 0.9rem; }
+        .repo-search:focus { outline: 2px solid var(--accent-cyan); outline-offset: 1px; }
+        .repo-list { padding: 0.25rem 1.25rem; }
+        .repo-row { display: grid; grid-template-columns: 5.5rem minmax(0, 17rem) minmax(0, 1fr) auto; gap: 1rem; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
+        .repo-row:last-child { border-bottom: 0; }
+        .repo-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--fg-muted); }
+        .repo-name { font-weight: 600; color: var(--fg-primary); overflow-wrap: anywhere; }
+        .repo-name em { font-style: normal; font-weight: 400; font-size: 0.7rem; color: var(--fg-muted); border: 1px solid var(--border); border-radius: 8px; padding: 1px 6px; margin-left: 4px; white-space: nowrap; }
+        a.repo-row:hover .repo-name { color: var(--accent-cyan); }
+        .repo-desc { color: var(--fg-secondary); }
+        @media (max-width: 768px) {
+            .repo-row { grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; }
+            .repo-date { grid-column: 1 / -1; }
+            .repo-desc { grid-column: 1 / -1; grid-row: 3; }
+        }
         .badge-purple {
             background: rgba(139,92,246,0.15);
             color: #a78bfa;
@@ -484,13 +514,14 @@
     <!-- Navigation -->
     <header class="nav-container">
         <nav class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="font-mono text-lg font-semibold text-[var(--accent-cyan)]">AEE</a>
+            <a href="#home" class="font-mono text-lg font-semibold text-[var(--accent-cyan)]">AEE</a>
             <div class="desktop-nav flex items-center gap-6">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#home" class="nav-link">Home</a>
                 <a href="#sds" class="nav-link">Work</a>
                 <a href="#research" class="nav-link">Research</a>
                 <a href="#projects" class="nav-link">Projects</a>
+                <a href="#repos" class="nav-link">Repos</a>
+                <a href="#about" class="nav-link">About</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </div>
             <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu">
@@ -501,17 +532,18 @@
 
     <!-- Mobile Menu -->
     <div class="mobile-menu-overlay" id="mobileMenu">
-        <a href="#about" onclick="closeMenu()">About</a>
-        <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#home" onclick="closeMenu()">Home</a>
         <a href="#sds" onclick="closeMenu()">Work</a>
         <a href="#research" onclick="closeMenu()">Research</a>
         <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#repos" onclick="closeMenu()">Repos</a>
+        <a href="#about" onclick="closeMenu()">About</a>
         <a href="#contact" onclick="closeMenu()">Contact</a>
     </div>
 
     <main class="relative z-10">
         <!-- Hero Section -->
-        <section class="min-h-screen flex items-center pt-20">
+        <section id="home" data-view="home" class="min-h-screen flex items-center pt-20">
             <div class="max-w-6xl mx-auto px-6 py-20">
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
                     <div class="reveal order-2 lg:order-1">
@@ -557,8 +589,41 @@
             </div>
         </section>
 
+        <!-- Home: where to go -->
+        <section data-view="home" class="pb-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="reveal"><h2 class="section-title mb-10">Explore</h2></div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+                    <a href="#sds" class="card p-6 block home-tile">
+                        <p class="font-mono text-xs text-[var(--accent-cyan)] mb-3">01</p>
+                        <h3 class="text-lg font-semibold mb-1">Work <span class="text-[var(--accent-cyan)]">→</span></h3>
+                        <p class="text-sm text-[var(--fg-primary)] mb-2">12 systems built at SDS Manager</p>
+                        <p class="text-sm text-[var(--fg-muted)]">Internal tools, SEO, analytics and automation, with screenshots.</p>
+                    </a>
+                    <a href="#research" class="card p-6 block home-tile">
+                        <p class="font-mono text-xs text-[var(--accent-cyan)] mb-3">02</p>
+                        <h3 class="text-lg font-semibold mb-1">Research <span class="text-[var(--accent-cyan)]">→</span></h3>
+                        <p class="text-sm text-[var(--fg-primary)] mb-2">Bangla AI and fieldwork</p>
+                        <p class="text-sm text-[var(--fg-muted)]">TaritBandhu, GanitBandhu, ethnography and publications.</p>
+                    </a>
+                    <a href="#projects" class="card p-6 block home-tile">
+                        <p class="font-mono text-xs text-[var(--accent-cyan)] mb-3">03</p>
+                        <h3 class="text-lg font-semibold mb-1">Projects <span class="text-[var(--accent-cyan)]">→</span></h3>
+                        <p class="text-sm text-[var(--fg-primary)] mb-2">41 personal and freelance builds</p>
+                        <p class="text-sm text-[var(--fg-muted)]">AI systems, full-stack products, automations and tools.</p>
+                    </a>
+                    <a href="#repos" class="card p-6 block home-tile">
+                        <p class="font-mono text-xs text-[var(--accent-cyan)] mb-3">04</p>
+                        <h3 class="text-lg font-semibold mb-1">Repositories <span class="text-[var(--accent-cyan)]">→</span></h3>
+                        <p class="text-sm text-[var(--fg-primary)] mb-2">All 89 GitHub repos</p>
+                        <p class="text-sm text-[var(--fg-muted)]">The complete list, newest first, searchable.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- About Section -->
-        <section id="about" class="py-24">
+        <section id="about" data-view="about" class="py-24">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-12">About Me</h2></div>
                 <div class="grid lg:grid-cols-2 gap-12">
@@ -592,7 +657,7 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="py-24 bg-[var(--bg-secondary)]/50">
+        <section id="experience" data-view="home" class="py-24 bg-[var(--bg-secondary)]/50">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-12">Work Experience</h2></div>
                 <div class="space-y-8">
@@ -602,7 +667,7 @@
                                 <h3 class="text-xl font-semibold">AI &amp; Automation Developer</h3>
                                 <p class="text-[var(--accent-cyan)]">SDS Manager</p>
                             </div>
-                            <span class="font-mono text-sm text-[var(--fg-muted)] mt-2 md:mt-0">2026 - Present</span>
+                            <span class="font-mono text-sm text-[var(--fg-muted)] mt-2 md:mt-0">July 2026 - Present</span>
                         </div>
                         <ul class="space-y-3 text-[var(--fg-secondary)]">
                             <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Built the internal link suggestion system for SEO, and brought it into the Wagtail CMS as an in-editor panel for content writers.</li>
@@ -618,7 +683,7 @@
                                 <h3 class="text-xl font-semibold">AI Developer</h3>
                                 <p class="text-[var(--accent-cyan)]">Betopia Group</p>
                             </div>
-                            <span class="font-mono text-sm text-[var(--fg-muted)] mt-2 md:mt-0">January 2026 - Present</span>
+                            <span class="font-mono text-sm text-[var(--fg-muted)] mt-2 md:mt-0">January 2026 - June 2026</span>
                         </div>
                         <ul class="space-y-3 text-[var(--fg-secondary)]">
                             <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Developed enterprise AI systems including a multimodal RAG chatbot for customer support, Automated HR orchestration and a hotel IVR concierge.</li>
@@ -658,7 +723,7 @@
 
 
         <!-- SDS Manager Section -->
-        <section id="sds" class="py-24">
+        <section id="sds" data-view="work" class="py-24">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-4">Systems Built at SDS Manager</h2></div>
                 <p class="text-[var(--fg-secondary)] mb-3 max-w-3xl reveal">
@@ -667,7 +732,10 @@
                 <p class="text-sm text-[var(--fg-muted)] mb-10 max-w-3xl reveal">
                     These are company systems, so the source code is private. Screenshots show demo or test data only.
                 </p>
-                <div class="grid md:grid-cols-2 gap-6 reveal">
+                <div class="jump-nav reveal"><a href="#work-seo" class="filter-tab">SEO &amp; Content</a><a href="#work-tools" class="filter-tab">Internal Tools</a><a href="#work-analytics" class="filter-tab">Analytics &amp; Dashboards</a><a href="#work-automation" class="filter-tab">Marketing Automation</a><a href="#work-design" class="filter-tab">Product Design &amp; Planning</a></div>
+                
+                <h3 id="work-seo" class="group-title"><span>01</span> SEO &amp; Content</h3>
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             <a href="assets/shots/sds-seo-hub.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-seo-hub.jpg" alt="Internal Link Suggestion System (SEO Hub) screenshot"></a>
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -690,6 +758,9 @@
                             <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Wagtail</span><span class="skill-tag gold text-xs">Python</span><span class="skill-tag text-xs">Celery</span><span class="skill-tag text-xs">Playwright evals</span></div>
                             <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
                         </div>
+                </div>
+                <h3 id="work-tools" class="group-title"><span>02</span> Internal Tools</h3>
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             <a href="assets/shots/sds-dev-dashboard.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-dev-dashboard.jpg" alt="Dev Dashboard screenshot"></a>
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -712,6 +783,9 @@
                             <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Python</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag gold text-xs">OpenRouter</span><span class="skill-tag text-xs">Tool calling</span><span class="skill-tag text-xs">Brevo</span><span class="skill-tag gold text-xs">Railway</span></div>
                             <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
                         </div>
+                </div>
+                <h3 id="work-analytics" class="group-title"><span>03</span> Analytics &amp; Dashboards</h3>
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             <a href="assets/shots/sds-analytics.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-analytics.jpg" alt="SDS Analytics: Marketing Analytics Platform screenshot"></a>
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -737,14 +811,17 @@
                         <div class="card p-7">
                             
                             <div class="flex items-start justify-between gap-3 mb-3">
-                                <h3 class="text-lg font-semibold">SDS Validation Automation</h3>
-                                <span class="badge badge-purple flex-shrink-0">Company project · design</span>
+                                <h3 class="text-lg font-semibold">Onboarding & Product KPI Dashboards</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
                             </div>
-                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Product requirements and system design for an engine that checks whether a newer version of each safety data sheet exists and whether it is truly the same product, so validators approve evidence-backed proposals instead of searching by hand.</p>
-                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Document fingerprinting, identity keys and a four-rung search: internal database, supplier site, then open web</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Rules decide first; a model is used only for fields rules cannot read, and only when its quote is found in the text</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Six-phase gated rollout with shadow mode, a gold set and replayable evidence for every decision</span></li></ul>
-                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">PRD</span><span class="skill-tag text-xs">System design</span><span class="skill-tag gold text-xs">Deterministic rules</span><span class="skill-tag text-xs">LLM as last resort</span></div>
-                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · design document</p>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Two management dashboards: one for the onboarding team lead, replacing a KPI spreadsheet with roles, work assignment and notifications; and one for the product team that tracks outcome, driver and diagnostic metrics with rules for what each movement means for the roadmap.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Next.js</span><span class="skill-tag gold text-xs">React</span><span class="skill-tag text-xs">TypeScript</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
                         </div>
+                </div>
+                <h3 id="work-automation" class="group-title"><span>04</span> Marketing Automation</h3>
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -778,16 +855,19 @@
                             <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Brevo</span><span class="skill-tag text-xs">Email sequences</span><span class="skill-tag gold text-xs">Webhooks</span><span class="skill-tag text-xs">Monitoring</span></div>
                             <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project</p>
                         </div>
+                </div>
+                <h3 id="work-design" class="group-title"><span>05</span> Product Design &amp; Planning</h3>
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             
                             <div class="flex items-start justify-between gap-3 mb-3">
-                                <h3 class="text-lg font-semibold">Onboarding & Product KPI Dashboards</h3>
-                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                                <h3 class="text-lg font-semibold">SDS Validation Automation</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project · design</span>
                             </div>
-                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Two management dashboards: one for the onboarding team lead, replacing a KPI spreadsheet with roles, work assignment and notifications; and one for the product team that tracks outcome, driver and diagnostic metrics with rules for what each movement means for the roadmap.</p>
-                            
-                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Next.js</span><span class="skill-tag gold text-xs">React</span><span class="skill-tag text-xs">TypeScript</span></div>
-                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Product requirements and system design for an engine that checks whether a newer version of each safety data sheet exists and whether it is truly the same product, so validators approve evidence-backed proposals instead of searching by hand.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Document fingerprinting, identity keys and a four-rung search: internal database, supplier site, then open web</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Rules decide first; a model is used only for fields rules cannot read, and only when its quote is found in the text</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Six-phase gated rollout with shadow mode, a gold set and replayable evidence for every decision</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">PRD</span><span class="skill-tag text-xs">System design</span><span class="skill-tag gold text-xs">Deterministic rules</span><span class="skill-tag text-xs">LLM as last resort</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · design document</p>
                         </div>
                         <div class="card p-7">
                             
@@ -804,7 +884,7 @@
             </div>
         </section>
         <!-- Research Section -->
-        <section id="research" class="py-24">
+        <section id="research" data-view="research" class="py-24">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-12">Research & Publications</h2></div>
                 
@@ -884,7 +964,7 @@
 
                 <div class="reveal"><h3 class="text-lg font-semibold text-[var(--fg-muted)] uppercase tracking-wider mb-3">Research Systems &amp; Fieldwork</h3></div>
                 <p class="text-[var(--fg-secondary)] mb-8 max-w-3xl reveal">My research at the Data and Design Lab sits between building AI systems and studying the people who use them: Bangla-language assistants for public services and classrooms, and the fieldwork that tells us what they should do.</p>
-                <div class="grid md:grid-cols-2 gap-6 reveal">
+                <div class="grid md:grid-cols-2 gap-6 sys-grid reveal">
                         <div class="card p-7">
                             
                             <div class="flex items-start justify-between gap-3 mb-3">
@@ -967,7 +1047,7 @@
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="py-24 bg-[var(--bg-secondary)]/50">
+        <section id="projects" data-view="projects" class="py-24 bg-[var(--bg-secondary)]/50">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-4">Featured Projects</h2></div>
                 <p class="text-[var(--fg-muted)] mb-10 reveal" style="transition-delay:0.05s;">Personal and freelance work: AI systems, full-stack products, automation workflows, and tools. Click a screenshot to see it full size.</p>
@@ -1558,8 +1638,37 @@
             </div>
         </section>
 
+
+        <!-- Repositories Section -->
+        <section id="repos" data-view="repos" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="section-title mb-4">All Repositories</h2>
+                <p class="text-[var(--fg-secondary)] mb-6 max-w-3xl">Every repository on my GitHub account, most recently updated first: 89 in total, 61 public. Private ones are listed without a link.</p>
+                <input id="repoSearch" type="search" class="repo-search" placeholder="Filter by name, language or keyword" aria-label="Filter repositories">
+                
+                <div class="repo-year">
+                    <h3 class="text-sm font-mono text-[var(--fg-muted)] uppercase tracking-widest mb-3 mt-10"><span class="text-[var(--accent-cyan)]">2026</span> · 58 repositories</h3>
+                    <div class="card repo-list">
+                        <a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Portfolio-website"><span class="repo-date">Dec 2026</span><span class="repo-name">Portfolio website</span><span class="repo-desc">This website.</span><span class="skill-tag text-xs">HTML</span></a><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">UN Workshop <em>private</em></span><span class="repo-desc">Live workshop app with projector view and phone voting, built for a UN AI procurement workshop.</span><span class="skill-tag text-xs">TypeScript</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">DnD Lab Research Management Platform <em>private</em></span><span class="repo-desc">Centralized web application for lab coordination, replacing scattered chat threads and files with one modern workspace.</span><span class="skill-tag text-xs">TypeScript</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">finance  tracker <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">reception <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">cloth <em>private</em></span><span class="repo-desc">One-page market strategy site for a wholesale fabric business.</span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">wedding card 3 <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Nov 2026</span><span class="repo-name">wedding invitation 2 <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">BazarPlan <em>private</em></span><span class="repo-desc">Bangla-first weekly meal planner and grocery list (BazarPlanner).</span><span class="skill-tag text-xs">JavaScript</span></div><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">DharDao <em>private</em></span><span class="repo-desc">Bangla-first rental marketplace for Dhaka.</span><span class="skill-tag text-xs">TypeScript</span></div><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">BornoBani <em>private</em></span><span class="repo-desc">BornoBani is a voice-controlled, offline examination system designed for upper-limb amputees and students with motor disabilities in Bangladesh. It allows students to…</span><span class="skill-tag text-xs">Python</span></div><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">dhaka commute <em>private</em></span><span class="repo-desc">Android app that tells you when to leave, using live Dhaka traffic.</span><span class="skill-tag text-xs">TypeScript</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Pen-Line-Football"><span class="repo-date">Oct 2026</span><span class="repo-name">Pen Line Football</span><span class="repo-desc">• The Setup: Players would draw a football pitch on a double-page spread of a notebook, complete with two goalposts at opposite edges.</span><span class="skill-tag text-xs">HTML</span></a><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">an noor interior <em>private</em></span><span class="repo-desc">Website for an interior design studio.</span><span class="skill-tag text-xs">HTML</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/FinPersona"><span class="repo-date">Oct 2026</span><span class="repo-name">FinPersona</span><span class="repo-desc">A data-science study of Bangladesh&#x27;s financial system: the people it reaches, the people it misses, and the banks and NBFIs that serve them.</span><span class="skill-tag text-xs">Jupyter</span></a><div class="repo-row"><span class="repo-date">Oct 2026</span><span class="repo-name">An Noor Architecture <em>private</em></span><span class="repo-desc">Website for an architecture studio.</span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Aug 2026</span><span class="repo-name">Lumen <em>private</em></span><span class="repo-desc">Small personal wellbeing web app.</span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Aug 2026</span><span class="repo-name">Rafu Gifts <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Shastho_Path"><span class="repo-date">Aug 2026</span><span class="repo-name">Shastho Path</span><span class="repo-desc"></span><span></span></a><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">CXweb <em>private</em></span><span class="repo-desc">Frontend prototype of a customer-service platform: inbox, tickets, help center.</span><span class="skill-tag text-xs">TypeScript</span></div><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">Biye Project <em>private</em></span><span class="repo-desc">Wedding planning app for guest lists and budgets.</span><span class="skill-tag text-xs">TypeScript</span></div><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">wedding invitation <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">Nuzhat Portfolio website <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">asif portfolio website <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Jul 2026</span><span class="repo-name">family counter <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Jun 2026</span><span class="repo-name">Finance Tracker <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></div><div class="repo-row"><span class="repo-date">Jun 2026</span><span class="repo-name">SDS website <em>private</em></span><span class="repo-desc"></span><span class="skill-tag text-xs">JavaScript</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/SDS-website"><span class="repo-date">Jun 2026</span><span class="repo-name">SDS website</span><span class="repo-desc"></span><span class="skill-tag text-xs">JavaScript</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/SalesPro-AI-Sales-Intelligence-Platform"><span class="repo-date">May 2026</span><span class="repo-name">SalesPro AI Sales Intelligence Platform</span><span class="repo-desc">Local-LLM sales assistant: meeting research, pitch plans, business card contacts.</span><span class="skill-tag text-xs">HTML</span></a><div class="repo-row"><span class="repo-date">May 2026</span><span class="repo-name">HR Automation System <em>private</em></span><span class="repo-desc">Automated Hiring and Employee management System</span><span class="skill-tag text-xs">JavaScript</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/HadithGPT"><span class="repo-date">May 2026</span><span class="repo-name">HadithGPT</span><span class="repo-desc">RAG assistant that answers Islamic questions from primary sources.</span><span class="skill-tag text-xs">CSS</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/nexusai"><span class="repo-date">May 2026</span><span class="repo-name">nexusai</span><span class="repo-desc">A multi-agent business intelligence platform that combines invoice processing, document retrieval, and sentiment analysis into one unified API. Built with FastAPI,…</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Cross-Channel-Trial-Expiry-Orchestration-Workflow"><span class="repo-date">May 2026</span><span class="repo-name">Cross Channel Trial Expiry Orchestration Workflow</span><span class="repo-desc">An automated trial expiry orchestration workflow in Make.com that monitors trial end dates, assesses each user’s engagement level, and executes a coordinated…</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/AI-Powered-Competitor-Mention-Tracker-Briefing-Generator"><span class="repo-date">May 2026</span><span class="repo-name">AI Powered Competitor Mention Tracker Briefing Generator</span><span class="repo-desc">An internal tool built for Deskflow, a B2B SaaS company, to automate weekly competitive intelligence briefings. Instead of manually scanning Google Alerts, Reddit, G2…</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Deskflow-Webhook-Event-Inspector-Campaign-Health-Dashboard"><span class="repo-date">May 2026</span><span class="repo-name">Deskflow Webhook Event Inspector Campaign Health Dashboard</span><span class="repo-desc">A real-time monitoring dashboard for marketing campaign health. Receives, validates, and visualizes webhook events from Customer.io, Appcues, and LinkedIn…</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Automated-Inbound-Lead-Qualification-CRM-Routing-Pipeline"><span class="repo-date">May 2026</span><span class="repo-name">Automated Inbound Lead Qualification CRM Routing Pipeline</span><span class="repo-desc">This project automates the end-to-end processing of inbound leads generated from a web-based ROI calculator. Built using Make.com, the pipeline eliminates manual lead…</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/map_area_tool"><span class="repo-date">May 2026</span><span class="repo-name">map area tool</span><span class="repo-desc">Returns the area of a specific selected region over the screenshot of Google Maps using pixel and area calibration.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Wedding-Expenses"><span class="repo-date">May 2026</span><span class="repo-name">Wedding Expenses</span><span class="repo-desc">Single-page wedding budget planner.</span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/BioLab-Studio"><span class="repo-date">May 2026</span><span class="repo-name">BioLab Studio</span><span class="repo-desc">BioLab Studio Pro is a self-contained educational web app for microbiology and biotechnology.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/worldcup-predictor"><span class="repo-date">Apr 2026</span><span class="repo-name">worldcup predictor</span><span class="repo-desc">Football World Cup match predictor.</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/veteran-intake-assistant"><span class="repo-date">Apr 2026</span><span class="repo-name">veteran intake assistant</span><span class="repo-desc">Voice-driven form intake for veterans, built with a FastAPI backend and a React + Vite frontend.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/BizPulse-AI"><span class="repo-date">Apr 2026</span><span class="repo-name">BizPulse AI</span><span class="repo-desc">Autonomous business intelligence agent for Bangladeshi SMEs — processes invoices via OCR, tracks expenses, and delivers WhatsApp-native insights using OpenClaw, Groq…</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/English-Exam-Taker"><span class="repo-date">Apr 2026</span><span class="repo-name">English Exam Taker</span><span class="repo-desc">Online English proficiency exam with audio recording and examiner dashboard.</span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/ResearchMind-AI"><span class="repo-date">Mar 2026</span><span class="repo-name">ResearchMind AI</span><span class="repo-desc">A production-grade multi-agent research assistant that answers complex questions over your uploaded documents, with source citations and quantitative evaluation.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Dev-plan"><span class="repo-date">Mar 2026</span><span class="repo-name">Dev plan</span><span class="repo-desc">Just a simple Web plan to improve my skills</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/DocuMind-AI-with-FastAPI"><span class="repo-date">Mar 2026</span><span class="repo-name">DocuMind AI with FastAPI</span><span class="repo-desc">Practicing FastAPI</span><span class="skill-tag text-xs">HTML</span></a><div class="repo-row"><span class="repo-date">Feb 2026</span><span class="repo-name">premere bank chat <em>private</em></span><span class="repo-desc"></span><span></span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Deep-Research-AI"><span class="repo-date">Feb 2026</span><span class="repo-name">Deep Research AI</span><span class="repo-desc">Langgraph and Ollama used to make research application</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Hrautomation"><span class="repo-date">Feb 2026</span><span class="repo-name">Hrautomation</span><span class="repo-desc">Earlier version of the HR automation system.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Multi-Person-Kinematic-Behavior-AI-detection"><span class="repo-date">Feb 2026</span><span class="repo-name">Multi Person Kinematic Behavior AI detection</span><span class="repo-desc">An enterprise grade behavioral analytics engine using MediaPipe Tasks API. This system utilizes 32+ kinematic and geometric features including 3D joint angles and…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/AI-Pose-Estimation-with-Python-and-MediaPipe"><span class="repo-date">Feb 2026</span><span class="repo-name">AI Pose Estimation with Python and MediaPipe</span><span class="repo-desc">A real-time body pose estimation and bicep curl counter built with Python, OpenCV, and the 2026 MediaPipe Tasks API. This project uses machine learning to detect 33…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/gesture_controlled-for_mouse"><span class="repo-date">Feb 2026</span><span class="repo-name">gesture controlled for mouse</span><span class="repo-desc">A high-performance Python application that allows you to control your computer&#x27;s mouse using hand gestures via a webcam (or Iriun USB/Wi-Fi camera).</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/-Medical-Chatbot-with-LLMs-LangChain-Pinecone-Flask-AWS"><span class="repo-date">Feb 2026</span><span class="repo-name">Medical Chatbot with LLMs LangChain Pinecone Flask AWS</span><span class="repo-desc">Medical chatbot with LangChain, Pinecone and Flask, deployed on AWS.</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/training_object_detection_on_custom_data_yolov5.ipynb"><span class="repo-date">Feb 2026</span><span class="repo-name">training object detection on custom data yolov5.ipynb</span><span class="repo-desc">Training YOLOv5 object detection on custom data.</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Hotel-Booking-Chatbot"><span class="repo-date">Jan 2026</span><span class="repo-name">Hotel Booking Chatbot</span><span class="repo-desc">Hotel AI concierge and IVR backend with RAG and function calling.</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/All-Rag-Techniques"><span class="repo-date">Jan 2026</span><span class="repo-name">All Rag Techniques</span><span class="repo-desc">Notebook collection of retrieval-augmented generation techniques.</span><span class="skill-tag text-xs">Jupyter</span></a><div class="repo-row"><span class="repo-date">Jan 2026</span><span class="repo-name">Chatopia <em>private</em></span><span class="repo-desc">A RAG based chatbot</span><span class="skill-tag text-xs">Python</span></div><div class="repo-row"><span class="repo-date">Jan 2026</span><span class="repo-name">Chatopia RAG Chatbot <em>private</em></span><span class="repo-desc">PDF + Image extraction, meeting scheduling + voice enabled</span><span class="skill-tag text-xs">Python</span></div>
+                    </div>
+                </div>
+                <div class="repo-year">
+                    <h3 class="text-sm font-mono text-[var(--fg-muted)] uppercase tracking-widest mb-3 mt-10"><span class="text-[var(--accent-cyan)]">2025</span> · 23 repositories</h3>
+                    <div class="card repo-list">
+                        <a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Predicting-Road-Accident-Risk-"><span class="repo-date">Oct 2025</span><span class="repo-name">Predicting Road Accident Risk</span><span class="repo-desc">Kaggle Competition</span><span></span></a><div class="repo-row"><span class="repo-date">Oct 2025</span><span class="repo-name">BiddutBandhu voice integration <em>private</em></span><span class="repo-desc">Voice (speech-to-text and text-to-speech) integration for the electricity assistant that became TaritBandhu.</span><span class="skill-tag text-xs">Python</span></div><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/HealthBridge_BD"><span class="repo-date">Oct 2025</span><span class="repo-name">HealthBridge BD</span><span class="repo-desc">A chatbot that suggests doctors based on fee range and symptoms</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Python-Intern-Task-Home-Assignment"><span class="repo-date">Sep 2025</span><span class="repo-name">Python Intern Task Home Assignment</span><span class="repo-desc">Build a professional School Management System (SMS) backend with FastAPI and SQLAlchemy, and a Scraper component that inserts scraped data into a relational database…</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/HealthBridge-BD"><span class="repo-date">Sep 2025</span><span class="repo-name">HealthBridge BD</span><span class="repo-desc">A Chatbot that suggests Doctors according to a set range of fee and symptoms</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/BanglaTravel"><span class="repo-date">Aug 2025</span><span class="repo-name">BanglaTravel</span><span class="repo-desc">Project for Cloud Computing</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/FinanceChat-AI"><span class="repo-date">Aug 2025</span><span class="repo-name">FinanceChat AI</span><span class="repo-desc">A simple AI-powered chatbot that can answer questions about a financial policy document</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Inventory-Supply-Chain-Analysis-Power-BI-"><span class="repo-date">Aug 2025</span><span class="repo-name">Inventory Supply Chain Analysis Power BI</span><span class="repo-desc">This project provides a comprehensive analysis of inventory and supply chain metrics, focusing on key performance indicators (KPIs) such as warehouse utilization…</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Marketing-Campaign-Analysis-with-Power-BI-"><span class="repo-date">Aug 2025</span><span class="repo-name">Marketing Campaign Analysis with Power BI</span><span class="repo-desc">The primary objective of this project was to analyze marketing campaign performance across different regions and industries.</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/medcare"><span class="repo-date">Aug 2025</span><span class="repo-name">medcare</span><span class="repo-desc">intern</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/NLP-with-ML"><span class="repo-date">Jul 2025</span><span class="repo-name">NLP with ML</span><span class="repo-desc">This repo contains all the codes and materials I learn during my Internship</span><span class="skill-tag text-xs">Python</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/System-analysis-and-Design"><span class="repo-date">Jul 2025</span><span class="repo-name">System analysis and Design</span><span class="repo-desc">This consists of my university course project and study materials</span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/CAIL-building-a-Transformer-model-from-scratch-."><span class="repo-date">Jul 2025</span><span class="repo-name">CAIL building a Transformer model from scratch .</span><span class="repo-desc">This notebook from a workshop at University of Dhaka is a step-by-step guide to building a Transformer model from scratch using PyTorch.</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Smart-Course-Planner"><span class="repo-date">Jul 2025</span><span class="repo-name">Smart Course Planner</span><span class="repo-desc">This web application will assist university students in selecting the best combination of courses for retakes and new enrollments in upcoming semesters to maximize…</span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Property-Rental"><span class="repo-date">Jul 2025</span><span class="repo-name">Property Rental</span><span class="repo-desc">This project is a modern web application designed to facilitate property rentals, serving both hosts and guests through an intuitive interface. The platform provides…</span><span class="skill-tag text-xs">JavaScript</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Bangladesh-flood-prediction"><span class="repo-date">Jun 2025</span><span class="repo-name">Bangladesh flood prediction</span><span class="repo-desc">a flood prediction system for Bangladesh using machine learning,</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Football-tactics-webapp"><span class="repo-date">May 2025</span><span class="repo-name">Football tactics webapp</span><span class="repo-desc">a basic webapp to make tactics related to football.</span><span class="skill-tag text-xs">JavaScript</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Predicting-no-shows-in-patients"><span class="repo-date">May 2025</span><span class="repo-name">Predicting no shows in patients</span><span class="repo-desc">This project involves procedures of predicting no-shows of patients at healthcare facilities using different ML models and data analysis</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Interactive-Quiz-App"><span class="repo-date">Apr 2025</span><span class="repo-name">Interactive Quiz App</span><span class="repo-desc">A quiz-style app where the user can see questions on the screen and can select an answer.</span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Spatial-Detection-of-Slums-in-Dhaka"><span class="repo-date">Apr 2025</span><span class="repo-name">Spatial Detection of Slums in Dhaka</span><span class="repo-desc">This project identifies slum areas in Dhaka using unsupervised machine learning on satellite images. Key steps:  Preprocessing: Extracts features like building…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Bank-Customer-Segmentation-for-Bangladesh-"><span class="repo-date">Mar 2025</span><span class="repo-name">Bank Customer Segmentation for Bangladesh</span><span class="repo-desc">This project performs customer segmentation on Bangladeshi banking data using K-Means Clustering to identify distinct customer groups for targeted marketing,…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Web-Scraper-with-Python"><span class="repo-date">Feb 2025</span><span class="repo-name">Web Scraper with Python</span><span class="repo-desc">This Python project is a Google News Scraper. It:  Accesses the Google News website.  Downloads the HTML content of the page.  Uses BeautifulSoup to parse the HTML…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Predicting-Stars-Galaxies-Quasars-with-ML-"><span class="repo-date">Jan 2025</span><span class="repo-name">Predicting Stars Galaxies Quasars with ML</span><span class="repo-desc">The dataset of Sloan Digital Sky Survey (SDSS) used along with Decision tree algorithm to predict  celestial objects.</span><span class="skill-tag text-xs">Jupyter</span></a>
+                    </div>
+                </div>
+                <div class="repo-year">
+                    <h3 class="text-sm font-mono text-[var(--fg-muted)] uppercase tracking-widest mb-3 mt-10"><span class="text-[var(--accent-cyan)]">2024</span> · 8 repositories</h3>
+                    <div class="card repo-list">
+                        <a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Machine-Learning-Algorithms-with-codes"><span class="repo-date">Dec 2024</span><span class="repo-name">Machine Learning Algorithms with codes</span><span class="repo-desc">COntains explanations of Algorithms along with codes to implement</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/zerotier"><span class="repo-date">Dec 2024</span><span class="repo-name">zerotier</span><span class="repo-desc">ZeroTier is a software-defined network (SDN) that allows users to connect devices across different locations as if they were on the same local network</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/zerotier-creation"><span class="repo-date">Dec 2024</span><span class="repo-name">zerotier creation</span><span class="repo-desc">ZeroTier is a software-defined network that allows users to connect devices across different locations as if they were on the same local network.</span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/AbirEhsanEvan11.github.io"><span class="repo-date">Oct 2024</span><span class="repo-name">AbirEhsanEvan11.github.io</span><span class="repo-desc"></span><span class="skill-tag text-xs">CSS</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/AbirEhsanEvan.github.io"><span class="repo-date">Oct 2024</span><span class="repo-name">AbirEhsanEvan.github.io</span><span class="repo-desc"></span><span></span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/DBMS-Proj"><span class="repo-date">Sep 2024</span><span class="repo-name">DBMS Proj</span><span class="repo-desc"></span><span class="skill-tag text-xs">HTML</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Diabetes-Predictor"><span class="repo-date">Sep 2024</span><span class="repo-name">Diabetes Predictor</span><span class="repo-desc">This project uses machine learning to predict whether a person has diabetes based on medical data. Leveraging TensorFlow for model training, Pandas for data…</span><span class="skill-tag text-xs">Jupyter</span></a><a class="repo-row" target="_blank" href="https://github.com/Evanaxander/Medical-insurance-cost-prediction"><span class="repo-date">Sep 2024</span><span class="repo-name">Medical insurance cost prediction</span><span class="repo-desc">This project predicts medical insurance costs using ML, applying data science skills to solve a real-world problem with major impacts in healthcare and finance. It…</span><span class="skill-tag text-xs">Jupyter</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Certifications Section -->
-        <section id="certifications" class="py-24">
+        <section id="certifications" data-view="about" class="py-24">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-12">Certifications & Courses</h2></div>
                 
@@ -1899,7 +2008,7 @@
         hamburgerBtn.addEventListener('click', toggleMenu);
 
         const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
         revealElements.forEach(el => revealObserver.observe(el));
 
         function animateCounter(element) {
@@ -1951,15 +2060,48 @@
         function filterProjects(category) {
             document.querySelectorAll('.filter-tab').forEach(tab => tab.classList.remove('active'));
             event.target.classList.add('active');
-
             document.querySelectorAll('.project-item').forEach(item => {
-                if (category === 'all' || item.dataset.category === category) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
+                item.classList.toggle('hidden', category !== 'all' && item.dataset.category !== category);
+            });
+            // hide a group heading when the filter leaves it empty
+            document.querySelectorAll('#projects .grid').forEach(grid => {
+                grid.parentElement.style.display = grid.querySelector('.project-item:not(.hidden)') ? '' : 'none';
             });
         }
+
+        // Views: one segment of the site at a time, chosen by the URL hash (#sds, #research, ...)
+        const viewSections = document.querySelectorAll('section[data-view]');
+        let currentView = 'home';
+        function route() {
+            const target = document.getElementById(location.hash.slice(1));
+            const section = target && target.closest('section[data-view]');
+            const changed = section && section.dataset.view !== currentView;
+            if (section) currentView = section.dataset.view;
+            viewSections.forEach(s => s.classList.toggle('view-hidden', s.dataset.view !== currentView));
+            document.querySelectorAll('.nav-link, .mobile-menu-overlay a').forEach(a => {
+                const s = document.querySelector(a.getAttribute('href'));
+                a.classList.toggle('active', !!s && !!s.dataset.view && s.dataset.view === currentView);
+            });
+            const first = [...viewSections].find(s => s.dataset.view === currentView);
+            if (!target || target === first) window.scrollTo({ top: 0, behavior: 'auto' });
+            else if (changed || target) target.scrollIntoView();
+        }
+        window.addEventListener('hashchange', route);
+        route();
+
+        // Repository filter
+        document.getElementById('repoSearch').addEventListener('input', e => {
+            const q = e.target.value.trim().toLowerCase();
+            document.querySelectorAll('.repo-year').forEach(year => {
+                let any = false;
+                year.querySelectorAll('.repo-row').forEach(row => {
+                    const show = row.textContent.toLowerCase().includes(q);
+                    row.style.display = show ? '' : 'none';
+                    any = any || show;
+                });
+                year.style.display = any ? '' : 'none';
+            });
+        });
     </script>
 </body>
 </html>
