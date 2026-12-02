@@ -455,6 +455,19 @@
             border: 1px solid rgba(244,185,66,0.3);
         }
 
+        .shot {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: top;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.1rem;
+            background: var(--bg-secondary);
+            display: block;
+        }
+        .shot-link { display: block; cursor: zoom-in; }
+        .shot-link:hover .shot { border-color: var(--accent-cyan); }
         .badge-purple {
             background: rgba(139,92,246,0.15);
             color: #a78bfa;
@@ -475,6 +488,7 @@
             <div class="desktop-nav flex items-center gap-6">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#experience" class="nav-link">Experience</a>
+                <a href="#sds" class="nav-link">Work</a>
                 <a href="#research" class="nav-link">Research</a>
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#contact" class="nav-link">Contact</a>
@@ -489,6 +503,7 @@
     <div class="mobile-menu-overlay" id="mobileMenu">
         <a href="#about" onclick="closeMenu()">About</a>
         <a href="#experience" onclick="closeMenu()">Experience</a>
+        <a href="#sds" onclick="closeMenu()">Work</a>
         <a href="#research" onclick="closeMenu()">Research</a>
         <a href="#projects" onclick="closeMenu()">Projects</a>
         <a href="#contact" onclick="closeMenu()">Contact</a>
@@ -506,7 +521,7 @@
                             <span class="text-[var(--accent-cyan)]" id="typing-text">Evan</span><span class="typing-cursor"></span>
                         </h1>
                         <p class="hero-subtitle mb-8 max-w-lg text-[var(--fg-secondary)]">
-                            Computer Science Graduate passionate about Machine Learning, Data Analysis, and building LLM-powered solutions for industrial and research applications.
+                            I build AI systems, internal tools and automations that teams use every day, and I research how people in Bangladesh actually use AI in public services and classrooms.
                         </p>
                         <div class="flex flex-wrap gap-4">
                             <a href="#contact" class="btn-primary">Get In Touch <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
@@ -535,7 +550,7 @@
                         <p class="text-[var(--fg-secondary)] text-sm mt-2">Certifications</p>
                     </div>
                     <div class="card p-6 text-center">
-                        <div class="stat-number" data-target="20">0</div>
+                        <div class="stat-number" data-target="60">0</div>
                         <p class="text-[var(--fg-secondary)] text-sm mt-2">Projects</p>
                     </div>
                 </div>
@@ -552,7 +567,7 @@
                             I'm a Computer Science graduate from Independent University Bangladesh with a deep passion for Machine Learning, Data Analysis, and Software Development. My work focuses on building intelligent systems that bridge the gap between cutting-edge AI research and practical industrial applications.
                         </p>
                         <p class="text-lg text-[var(--fg-secondary)] mb-6 leading-relaxed">
-                            Currently, I'm working on enterprise AI systems including multimodal RAG chatbots, automated HR orchestration platforms, and voice-enabled AI assistants. My research experience spans from ethnographic HCI studies to astrophysics data analysis.
+                            At SDS Manager I build internal systems: an internal link suggestion engine for SEO, a developer dashboard, a knowledge assistant, marketing analytics and email automation. At the Data and Design Lab, University of Dhaka, I work on Bangla-language AI assistants such as TaritBandhu and GanitBandhu, and on the ethnographic fieldwork behind them.
                         </p>
                     </div>
                     <div class="reveal" style="transition-delay: 0.2s;">
@@ -581,6 +596,22 @@
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-12">Work Experience</h2></div>
                 <div class="space-y-8">
+                    <div class="card p-8 reveal">
+                        <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                            <div>
+                                <h3 class="text-xl font-semibold">AI &amp; Automation Developer</h3>
+                                <p class="text-[var(--accent-cyan)]">SDS Manager</p>
+                            </div>
+                            <span class="font-mono text-sm text-[var(--fg-muted)] mt-2 md:mt-0">2026 - Present</span>
+                        </div>
+                        <ul class="space-y-3 text-[var(--fg-secondary)]">
+                            <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Built the internal link suggestion system for SEO, and brought it into the Wagtail CMS as an in-editor panel for content writers.</li>
+                            <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Built internal tools for engineering and operations: a developer dashboard for team leads, an internal knowledge assistant, and KPI dashboards.</li>
+                            <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Built marketing analytics and automation: ads-to-revenue attribution, tender monitoring, outreach discovery and Brevo email sequences.</li>
+                            <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Wrote the product requirements and system design for SDS validation automation.</li>
+                        </ul>
+                        <a href="#sds" class="inline-block mt-5 text-sm text-[var(--accent-cyan)] hover:underline">See the systems →</a>
+                    </div>
                     <div class="card p-8 reveal" style="transition-delay: 0.1s;">
                         <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                             <div>
@@ -605,6 +636,7 @@
                         <ul class="space-y-3 text-[var(--fg-secondary)]">
                             <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Implemented multilingual voice-enabled system by integrating STT/TTS capabilities with ASR models.</li>
                             <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Conducted ethnographic research at 3 zonal electricity offices, with HCI-oriented insights informing the agent's design.</li>
+                            <li class="flex items-start gap-3"><span class="text-[var(--accent-cyan)] mt-1">▹</span>Work on TaritBandhu (AI assistant for electricity customers) and GanitBandhu (Bangla AI math tutor), and built the lab's website, research platform and a live workshop app for a UN programme.</li>
                         </ul>
                     </div>
                     <div class="card p-8 reveal" style="transition-delay: 0.3s;">
@@ -624,6 +656,153 @@
             </div>
         </section>
 
+
+        <!-- SDS Manager Section -->
+        <section id="sds" class="py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="reveal"><h2 class="section-title mb-4">Systems Built at SDS Manager</h2></div>
+                <p class="text-[var(--fg-secondary)] mb-3 max-w-3xl reveal">
+                    Internal tools, analytics and automations I designed and built for the marketing, content, product and engineering teams.
+                </p>
+                <p class="text-sm text-[var(--fg-muted)] mb-10 max-w-3xl reveal">
+                    These are company systems, so the source code is private. Screenshots show demo or test data only.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 reveal">
+                        <div class="card p-7">
+                            <a href="assets/shots/sds-seo-hub.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-seo-hub.jpg" alt="Internal Link Suggestion System (SEO Hub) screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Internal Link Suggestion System (SEO Hub)</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Crawls the whole marketing site, maps every internal link, scores link-graph health and finds the links that are missing. Editors review and approve suggestions in a queue, changes are tracked crawl-to-crawl, and every decision lands in a tamper-evident audit trail.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Crawler + suggestion engine with a tiered page model and region awareness</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Views for link health, orphan pages, issues, change sets and reports, with CSV export</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Role-based access with two-factor sign-in for admins; bulk implementation through a change-set API</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Python</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag gold text-xs">Redis</span><span class="skill-tag text-xs">Docker</span><span class="skill-tag text-xs">Caddy</span><span class="skill-tag gold text-xs">Railway</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/sds-wagtail-links.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-wagtail-links.jpg" alt="Link Suggestions inside the Wagtail CMS screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Link Suggestions inside the Wagtail CMS</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">The suggestion engine brought to where writers actually work: a panel beside the Wagtail editor that proposes internal links for the article being written, with the exact words to link, the destination page and the reason, refreshed on every save.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Packaged as a Django app that crawls the site and keeps the link graph in the CMS's own database</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Outgoing and incoming suggestions, “show in text” and one-click copy</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Accuracy evaluated against a labelled set before rollout</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Wagtail</span><span class="skill-tag gold text-xs">Python</span><span class="skill-tag text-xs">Celery</span><span class="skill-tag text-xs">Playwright evals</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/sds-dev-dashboard.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-dev-dashboard.jpg" alt="Dev Dashboard screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Dev Dashboard</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A read-only dashboard for team leads over the company's work tracker: who is blocked, what is overdue, how each sprint is burning up, and what carried over, across three product teams. Built to answer the standup questions before the standup.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Overview, Standup, Developers, Sprint, Carry-over, Time, Blockers and Meetings views</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>LLM-assisted import of sprint plans from PDF and Word documents</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>No third-party runtime dependencies; account lockout and a 15-minute re-sync</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Python (stdlib only)</span><span class="skill-tag text-xs">SQLite</span><span class="skill-tag gold text-xs">OpenRouter LLM</span><span class="skill-tag text-xs">scrypt auth</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository · screenshot shows fictional demo data</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/sds-ask.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-ask.jpg" alt="SDS Ask: Internal Knowledge Assistant screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">SDS Ask: Internal Knowledge Assistant</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">An internal question-answering tool. It answers with sources from the knowledge base, both help centers, the FAQ, the public website, uploaded files and answers colleagues have already given, and when it cannot answer it tells you who to ask and posts the question to a shared board.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>LLM with two read-only tools: knowledge search and people finder</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Refuses to reveal secrets and personal data by design</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Questions board with email notifications when a colleague answers</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Python</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag gold text-xs">OpenRouter</span><span class="skill-tag text-xs">Tool calling</span><span class="skill-tag text-xs">Brevo</span><span class="skill-tag gold text-xs">Railway</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/sds-analytics.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/sds-analytics.jpg" alt="SDS Analytics: Marketing Analytics Platform screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">SDS Analytics: Marketing Analytics Platform</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Multi-tenant marketing analytics that ingests Google Analytics 4, Search Console, Google Ads and Calendly into pre-aggregated rollups and serves them to a dashboard, with an LLM analysis agent that flags insights, plus funnels, user journeys and automated Google Ads checks such as landing-page audits.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">Next.js</span><span class="skill-tag gold text-xs">Supabase</span><span class="skill-tag text-xs">Celery</span><span class="skill-tag text-xs">Redis</span><span class="skill-tag gold text-xs">LLM agent</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository · screenshot shows test fixtures</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Ads-to-Revenue Journey</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">One view from ad click to closed revenue. A first-party tracker follows UTM-tagged visits through website behaviour and sign-up to revenue, with attribution reports per campaign, ad and channel across three products.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Reports: Overview, Traffic, Campaigns, Ads, Funnel, Journey, Conversions, Attribution</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Role-based multi-user access and CSV export</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">React</span><span class="skill-tag gold text-xs">Vite</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag text-xs">Alembic</span><span class="skill-tag gold text-xs">RBAC</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">SDS Validation Automation</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project · design</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Product requirements and system design for an engine that checks whether a newer version of each safety data sheet exists and whether it is truly the same product, so validators approve evidence-backed proposals instead of searching by hand.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Document fingerprinting, identity keys and a four-rung search: internal database, supplier site, then open web</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Rules decide first; a model is used only for fields rules cannot read, and only when its quote is found in the text</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Six-phase gated rollout with shadow mode, a gold set and replayable evidence for every decision</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">PRD</span><span class="skill-tag text-xs">System design</span><span class="skill-tag gold text-xs">Deterministic rules</span><span class="skill-tag text-xs">LLM as last resort</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · design document</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Tender Monitor</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Finds public tenders relevant to the company's SDS and EHS software. Connectors pull from procurement APIs, open-contracting feeds, CSV and RSS sources twice a day; an explainable relevance score and a second-stage LLM judge decide what reaches the queue.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">SQLAlchemy 2</span><span class="skill-tag gold text-xs">APScheduler</span><span class="skill-tag text-xs">React</span><span class="skill-tag text-xs">TypeScript</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Outreach Intelligence System</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Discovers guest-post, sponsored-content and PR opportunities. A search pipeline collects candidates, an LLM filters and categorises them, traffic data enriches each site, and the results land in a dashboard with Slack notifications.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">Celery</span><span class="skill-tag gold text-xs">Redis</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag text-xs">React</span><span class="skill-tag gold text-xs">Bright Data</span><span class="skill-tag text-xs">DataForSEO</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Email Automation & Alarms</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Lifecycle email sequences in Brevo triggered by product actions such as SDS downloads and container-label creation, with a written setup guide for the marketing team. Also planned the alarm layer for the internal automations, so every scheduled job has an owner and a failed run sends an email instead of failing quietly.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Brevo</span><span class="skill-tag text-xs">Email sequences</span><span class="skill-tag gold text-xs">Webhooks</span><span class="skill-tag text-xs">Monitoring</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Onboarding & Product KPI Dashboards</h3>
+                                <span class="badge badge-purple flex-shrink-0">Company project</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Two management dashboards: one for the onboarding team lead, replacing a KPI spreadsheet with roles, work assignment and notifications; and one for the product team that tracks outcome, driver and diagnostic metrics with rules for what each movement means for the roadmap.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Next.js</span><span class="skill-tag gold text-xs">React</span><span class="skill-tag text-xs">TypeScript</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Company project · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Relay: Customer Service Platform</h3>
+                                <span class="badge badge-purple flex-shrink-0">Blueprint + prototype</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Architecture blueprint and phased build plan for an Intercom-class customer service platform (messenger, helpdesk, AI agent, help center, workflows), plus a working frontend prototype with inbox, tickets, help center and widget preview.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">Next.js</span><span class="skill-tag gold text-xs">PostgreSQL</span><span class="skill-tag text-xs">React</span><span class="skill-tag text-xs">Tailwind</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private repository</p>
+                        </div>
+                </div>
+            </div>
+        </section>
         <!-- Research Section -->
         <section id="research" class="py-24">
             <div class="max-w-6xl mx-auto px-6">
@@ -643,15 +822,15 @@
                         <ul class="space-y-3">
                             <li class="flex items-start gap-3 text-[var(--fg-secondary)]">
                                 <span class="text-[var(--accent-cyan)] mt-1">▹</span>
-                                <span>Large Language Models (LLM)</span>
+                                <span>LLM assistants in Bangla for public services and education</span>
                             </li>
                             <li class="flex items-start gap-3 text-[var(--fg-secondary)]">
                                 <span class="text-[var(--accent-cyan)] mt-1">▹</span>
-                                <span>Ethnographic AI Studies</span>
+                                <span>Ethnographic studies of AI in public services</span>
                             </li>
                             <li class="flex items-start gap-3 text-[var(--fg-secondary)]">
                                 <span class="text-[var(--accent-cyan)] mt-1">▹</span>
-                                <span>Speech-to-Text (STT) Systems</span>
+                                <span>Speech-to-Text (STT) for Bangla and its dialects</span>
                             </li>
                             <li class="flex items-start gap-3 text-[var(--fg-secondary)]">
                                 <span class="text-[var(--accent-cyan)] mt-1">▹</span>
@@ -702,6 +881,88 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="reveal"><h3 class="text-lg font-semibold text-[var(--fg-muted)] uppercase tracking-wider mb-3">Research Systems &amp; Fieldwork</h3></div>
+                <p class="text-[var(--fg-secondary)] mb-8 max-w-3xl reveal">My research at the Data and Design Lab sits between building AI systems and studying the people who use them: Bangla-language assistants for public services and classrooms, and the fieldwork that tells us what they should do.</p>
+                <div class="grid md:grid-cols-2 gap-6 reveal">
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">TaritBandhu (তড়িৎবন্ধু)</h3>
+                                <span class="badge badge-gold flex-shrink-0">AI for public services</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A Bengali-first AI assistant for electricity customers. It connects to account data from three utilities (DESCO, DPDC and REB) so people can ask about bills, prepaid recharges and tariffs in everyday Bangla, by typing or by speaking, and file complaints without visiting an office.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Voice mode: speech-to-text with a Bangla fallback recogniser, then chat, then text-to-speech</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Customer dashboard with usage charts, recharge history and a tariff explorer; admin panel for utility staff</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Evaluated with a 30-participant usability study, a 100-question answer-quality benchmark and safety tests</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>My part: the voice pipeline (STT/TTS integration), fieldwork and evaluation</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Flask</span><span class="skill-tag text-xs">PostgreSQL</span><span class="skill-tag gold text-xs">OpenAI</span><span class="skill-tag text-xs">Google Cloud STT/TTS</span><span class="skill-tag text-xs">Bangla ASR</span><span class="skill-tag gold text-xs">Docker</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · papers under review</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Ethnographic Fieldwork at Electricity Offices</h3>
+                                <span class="badge badge-gold flex-shrink-0">HCI · ethnography</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Station ethnography at zonal electricity customer-service offices in Dhaka: observing the counters and interviewing customers and staff to understand how people actually resolve bill and meter problems, who helps them, and where they get stuck.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Fieldwork with 33 customers and 10 staff members across three offices</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Central finding: understanding a bill is not the same as being able to act on it, and most of the real work happens in between</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Findings shaped the assistant's design: Bangla first, voice first, and complaint filing built in</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Next: a co-design study and a field pilot at three stations</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Observation</span><span class="skill-tag text-xs">Semi-structured interviews</span><span class="skill-tag gold text-xs">Thematic analysis</span><span class="skill-tag text-xs">HCI4D</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · paper under review</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">GanitBandhu (গণিতবন্ধু)</h3>
+                                <span class="badge badge-gold flex-shrink-0">AI in education</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A Bangla AI math tutor used in real classrooms. Instead of handing over answers, its Learning Mode walks a student through a problem step by step, and the server, not the model, decides when a skill is mastered.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Research question: which part of teaching should an AI hold, and which should stay with the teacher?</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Classroom comparison of the same model at three levels of responsibility, across five classrooms</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Formative study with teachers led to five design principles; teacher diaries record what happened in class</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">LLM tutoring</span><span class="skill-tag text-xs">Bangla STT/TTS</span><span class="skill-tag gold text-xs">Classroom study</span><span class="skill-tag text-xs">Responsible AI</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · paper under review</p>
+                        </div>
+                        <div class="card p-7">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Auditing Bangla Speech AI on Regional Dialects</h3>
+                                <span class="badge badge-gold flex-shrink-0">Speech · fairness</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">An audit of how Bangla speech technology treats people who do not speak the standard dialect: six open Bangla speech-recognition models tested on Sylheti, Chittagonian, Noakhali and Tangail speech, where error rates rise several-fold.</p>
+                            <ul class="space-y-2 text-sm text-[var(--fg-secondary)] mb-4"><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Follows the whole pipeline: recognition, LLM post-correction and what model documentation discloses</span></li><li class="flex items-start gap-2"><span class="text-[var(--accent-cyan)]">▹</span><span>Asks what speakers lose when a system quietly rewrites their dialect into standard Bangla</span></li></ul>
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">ASR evaluation</span><span class="skill-tag text-xs">WER</span><span class="skill-tag gold text-xs">LLM post-correction</span><span class="skill-tag text-xs">Documentation audit</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · work in progress</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/un-workshop.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/un-workshop.jpg" alt="AI Procurement Readiness Workshop App screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">AI Procurement Readiness Workshop App</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Live event tool</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A live workshop app built for a United Nations public-sector AI procurement workshop. A projector view runs the session with case studies and timers while delegates vote from their phones, one vote each and never for their own table.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Next.js 16</span><span class="skill-tag text-xs">React 19</span><span class="skill-tag gold text-xs">PostgreSQL</span><span class="skill-tag text-xs">Real-time voting</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/cameroon-claims.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/cameroon-claims.jpg" alt="Medical Claims Screening Model screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Medical Claims Screening Model</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Applied ML</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A machine-learning model for screening medical insurance claims in Cameroon. A voting ensemble of ExtraTrees, Random Forest and XGBoost, with class-balancing experiments to keep recall high on the rejected class.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">scikit-learn</span><span class="skill-tag text-xs">XGBoost</span><span class="skill-tag gold text-xs">SMOTE</span><span class="skill-tag text-xs">Ensemble</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>DnD Lab · University of Dhaka · private repository</p>
+                        </div>
+                        <div class="card p-7">
+                            <a href="assets/shots/dndlab.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/dndlab.jpg" alt="dndlab.org: Lab Website &amp; Admin Console screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">dndlab.org: Lab Website & Admin Console</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Production</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">The Data and Design Lab's public website with an admin console for publications, people, projects and news.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Next.js 16</span><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag gold text-xs">PostgreSQL</span><span class="skill-tag text-xs">Cloudinary</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://dndlab.org" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">Visit dndlab.org →</a></div>
+                        </div>
+                </div>
             </div>
         </section>
 
@@ -709,7 +970,7 @@
         <section id="projects" class="py-24 bg-[var(--bg-secondary)]/50">
             <div class="max-w-6xl mx-auto px-6">
                 <div class="reveal"><h2 class="section-title mb-4">Featured Projects</h2></div>
-                <p class="text-[var(--fg-muted)] mb-10 reveal" style="transition-delay:0.05s;">A selection of AI systems, full-stack products, automation workflows, and tools.</p>
+                <p class="text-[var(--fg-muted)] mb-10 reveal" style="transition-delay:0.05s;">Personal and freelance work: AI systems, full-stack products, automation workflows, and tools. Click a screenshot to see it full size.</p>
 
                 <!-- Filter Tabs -->
                 <div class="filter-tabs reveal" style="transition-delay: 0.1s;">
@@ -752,6 +1013,7 @@
 
                         <!-- ResearchMind AI -->
                         <div class="card p-7 project-item" data-category="ai-ml">
+                            <a href="assets/shots/researchmind.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/researchmind.jpg" alt="ResearchMind AI screenshot"></a>
                             <div class="flex items-start justify-between mb-3">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-[var(--accent-gold-dim)] flex items-center justify-center flex-shrink-0">
@@ -797,6 +1059,7 @@
 
                         <!-- Medical Chatbot -->
                         <div class="card p-7 project-item" data-category="ai-ml">
+                            <a href="assets/shots/medical-chatbot.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/medical-chatbot.jpg" alt="Medical Chatbot screenshot"></a>
                             <div class="flex items-start justify-between mb-3">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-[var(--accent-gold-dim)] flex items-center justify-center flex-shrink-0">
@@ -816,6 +1079,95 @@
                                 <span class="skill-tag text-xs">AWS</span>
                             </div>
                             <a href="https://github.com/Evanaxander/-Medical-Chatbot-with-LLMs-LangChain-Pinecone-Flask-AWS" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a>
+                        </div>
+
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            <a href="assets/shots/finpersona.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/finpersona.jpg" alt="FinPersona Bangladesh screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">FinPersona Bangladesh</h3>
+                                <span class="badge badge-gold flex-shrink-0">Data science</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A study of financial inclusion and bank health in Bangladesh using World Bank Findex and Dhaka Stock Exchange data: inclusion gaps by group, market sizing, customer peer groups, and an early-warning model for distressed lenders (AUC 0.95).</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Python</span><span class="skill-tag text-xs">pandas</span><span class="skill-tag gold text-xs">scikit-learn</span><span class="skill-tag text-xs">Findex</span><span class="skill-tag text-xs">DSE</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/FinPersona" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            <a href="assets/shots/deep-research.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/deep-research.jpg" alt="Deep Research AI screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Deep Research AI</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Agents</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A local multi-agent research assistant. A LangGraph pipeline plans the question, researches it and writes up a structured report, running on local models through Ollama.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">LangGraph</span><span class="skill-tag text-xs">Ollama</span><span class="skill-tag gold text-xs">Python</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/Deep-Research-AI" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">BornoBani (বর্ণবাণী)</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Offline voice AI</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">An offline, voice-driven exam workstation for SSC candidates who cannot write by hand. The candidate dictates answers in Bangla or English, speech is transcribed on the machine itself, and the finished answer script is sealed with a signed SHA-256 fingerprint and a verifiable evidence package.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">whisper.cpp</span><span class="skill-tag text-xs">Bangla ASR</span><span class="skill-tag gold text-xs">Python</span><span class="skill-tag text-xs">Audit trail</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private repository</p>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Hotel AI Concierge & IVR</h3>
+                                <span class="badge badge-gold flex-shrink-0">Voice + function calling</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A hotel concierge that answers guests by chat or phone: room availability, bookings and hotel questions, using function calling over a bookings database and retrieval over hotel documents.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">GPT-4o</span><span class="skill-tag text-xs">FAISS</span><span class="skill-tag gold text-xs">Function calling</span><span class="skill-tag text-xs">SQLite</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/Hotel-Booking-Chatbot" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">SalesPro: AI Sales Intelligence</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Local LLM</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A sales assistant that runs entirely on your own machine. It researches the person and company before a meeting, drafts a pitch plan, and stores contacts scanned from business cards.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">Ollama</span><span class="skill-tag text-xs">OCR</span><span class="skill-tag gold text-xs">Python</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/SalesPro-AI-Sales-Intelligence-Platform" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">HadithGPT</h3>
+                                <span class="badge badge-gold flex-shrink-0">RAG</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A retrieval-augmented assistant that answers Islamic questions strictly from primary sources (the Quran and the major hadith collections) and cites where each answer comes from.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">RAG</span><span class="skill-tag gold text-xs">OpenRouter</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/HadithGPT" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Veteran Intake Assistant</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Voice forms</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A voice-driven intake assistant that fills in a long application form by conversation instead of typing.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">React</span><span class="skill-tag gold text-xs">Speech</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/veteran-intake-assistant" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="ai-ml">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">DocuMind AI</h3>
+                                <span class="badge badge-gold flex-shrink-0">Document Q&amp;A</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Document analysis behind a sign-in, powered by Claude. A FastAPI practice project.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">Claude</span><span class="skill-tag gold text-xs">Auth</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://github.com/Evanaxander/DocuMind-AI-with-FastAPI" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">View on GitHub →</a></div>
                         </div>
 
                         <!-- Multi-Person Kinematic -->
@@ -842,6 +1194,7 @@
 
                         <!-- BioLab Studio -->
                         <div class="card p-7 project-item" data-category="ai-ml">
+                            <a href="assets/shots/biolab.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/biolab.jpg" alt="BioLab Studio Pro screenshot"></a>
                             <div class="flex items-start justify-between mb-3">
                                 <div class="flex items-center gap-3">
                                     <div class="w-10 h-10 rounded-lg bg-[var(--accent-gold-dim)] flex items-center justify-center flex-shrink-0">
@@ -861,7 +1214,7 @@
                             </div>
                             <div class="flex gap-4">
                                 <a href="https://github.com/Evanaxander/BioLab-Studio" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">GitHub →</a>
-                                <a href="https://bio-lab-studio-xrn5.vercel.app/" target="_blank" class="text-sm text-[var(--accent-gold)] hover:underline">Live Demo →</a>
+                                <a href="https://bio-lab-studio.vercel.app/" target="_blank" class="text-sm text-[var(--accent-gold)] hover:underline">Live Demo →</a>
                             </div>
                         </div>
 
@@ -942,6 +1295,51 @@
                             </div>
                         </div>
 
+                        <div class="card p-7 project-item" data-category="fullstack">
+                            
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Biye: Wedding Planner</h3>
+                                <span class="badge badge-gold flex-shrink-0">Full-stack</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A wedding planning app for guest lists and budgets, built with a FastAPI backend and a TypeScript frontend.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">FastAPI</span><span class="skill-tag text-xs">TypeScript</span><span class="skill-tag gold text-xs">SQLite</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private repository</p>
+                        </div>
+                        <div class="card p-7 project-item" data-category="fullstack">
+                            <a href="assets/shots/dhardao.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/dhardao.jpg" alt="DharDao (ধারদাও) screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">DharDao (ধারদাও)</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Marketplace</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A Bangla-first rental marketplace for Dhaka: borrow a camera, tent, bicycle or drill from someone nearby instead of buying it. Listings by category and area, rental requests, handover photos, and safety policies in Bangla and English.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">TypeScript</span><span class="skill-tag text-xs">Drizzle ORM</span><span class="skill-tag gold text-xs">Playwright</span><span class="skill-tag text-xs">i18n (bn/en)</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private repository</p>
+                        </div>
+                        <div class="card p-7 project-item" data-category="fullstack">
+                            <a href="assets/shots/bazarplanner.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/bazarplanner.jpg" alt="BazarPlanner screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">BazarPlanner</h3>
+                                <span class="badge badge-gold flex-shrink-0">Live product</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">A Bangla-first weekly meal planner that turns the week's menu into a grocery list with estimated cost, using government market price data.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">React 19</span><span class="skill-tag text-xs">Vite</span><span class="skill-tag gold text-xs">Tailwind 4</span><span class="skill-tag text-xs">Supabase</span></div>
+                            <div class="flex flex-wrap gap-4"><a href="https://bazarplanner.vercel.app" target="_blank" class="text-sm text-[var(--accent-cyan)] hover:underline">Live site →</a></div>
+                        </div>
+                        <div class="card p-7 project-item" data-category="fullstack">
+                            <a href="assets/shots/dhaka-commute.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/dhaka-commute.jpg" alt="Dhaka Commute screenshot"></a>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <h3 class="text-lg font-semibold">Dhaka Commute</h3>
+                                <span class="badge badge-cyan flex-shrink-0">Android app</span>
+                            </div>
+                            <p class="text-[var(--fg-secondary)] text-sm mb-4 leading-relaxed">Tells you when to leave to arrive on time in Dhaka traffic. Watches your route for congestion and blockades and sends a push notification when your departure time changes.</p>
+                            
+                            <div class="flex flex-wrap gap-2 mb-4"><span class="skill-tag text-xs">React</span><span class="skill-tag text-xs">Capacitor</span><span class="skill-tag gold text-xs">Cloudflare Workers</span><span class="skill-tag text-xs">D1</span><span class="skill-tag text-xs">TomTom Traffic</span><span class="skill-tag gold text-xs">FCM</span></div>
+                            <p class="text-xs text-[var(--fg-muted)] font-mono flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Private repository</p>
+                        </div>
+
                         <!-- Premiere Bank Chatbot -->
                         <div class="card p-7 project-item" data-category="fullstack">
                             <div class="flex items-start justify-between mb-3">
@@ -976,6 +1374,7 @@
 
                         <!-- Trial Expiry Orchestration -->
                         <div class="card p-6 project-item" data-category="automation">
+                            <a href="assets/shots/make-trial-expiry.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/make-trial-expiry.jpg" alt="Make.com trial expiry scenario screenshot"></a>
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="w-8 h-8 rounded-lg bg-[var(--accent-cyan-dim)] flex items-center justify-center flex-shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -993,6 +1392,7 @@
 
                         <!-- Lead Qualification -->
                         <div class="card p-6 project-item" data-category="automation">
+                            <a href="assets/shots/make-lead-routing.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/make-lead-routing.jpg" alt="Make.com lead routing scenario screenshot"></a>
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="w-8 h-8 rounded-lg bg-[var(--accent-gold-dim)] flex items-center justify-center flex-shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -1010,6 +1410,7 @@
 
                         <!-- Competitor Tracker -->
                         <div class="card p-6 project-item" data-category="automation">
+                            <a href="assets/shots/competitor-tracker.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/competitor-tracker.jpg" alt="Competitor mention tracker screenshot"></a>
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="w-8 h-8 rounded-lg bg-[var(--accent-cyan-dim)] flex items-center justify-center flex-shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
@@ -1027,6 +1428,7 @@
 
                         <!-- Webhook Dashboard -->
                         <div class="card p-6 project-item" data-category="automation">
+                            <a href="assets/shots/deskflow.jpg" target="_blank" class="shot-link"><img class="shot" loading="lazy" src="assets/shots/deskflow.jpg" alt="Webhook event inspector screenshot"></a>
                             <div class="flex items-center gap-2 mb-3">
                                 <div class="w-8 h-8 rounded-lg bg-[var(--accent-gold-dim)] flex items-center justify-center flex-shrink-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent-gold)" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
@@ -1040,6 +1442,12 @@
                                 <span class="skill-tag gold text-xs">Real-time SSE</span>
                             </div>
                             <a href="https://github.com/Evanaxander/Deskflow-Webhook-Event-Inspector-Campaign-Health-Dashboard" target="_blank" class="text-xs text-[var(--accent-cyan)] hover:underline">View on GitHub →</a>
+                        </div>
+                        <div class="card p-6 project-item" data-category="automation">
+                            
+                            <h4 class="font-semibold mb-2">Voice Agent Calendar Booking</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">A Django webhook server that lets a Vapi voice agent check availability, book and reschedule meetings in Google Calendar during a phone call.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">Django</span><span class="skill-tag text-xs">Vapi</span><span class="skill-tag gold text-xs">Google Calendar API</span></div>
                         </div>
 
                     </div>
@@ -1061,6 +1469,7 @@
 
                         <!-- Gesture Mouse -->
                         <a href="https://github.com/Evanaxander/gesture_controlled-for_mouse" target="_blank" class="card p-6 reveal block project-item" data-category="tools" style="transition-delay: 0.4s;">
+                            <img class="shot" loading="lazy" src="assets/shots/gesture-mouse.jpg" alt="Gesture controlled mouse screenshot">
                             <h4 class="font-semibold mb-2">Gesture Controlled Mouse</h4>
                             <p class="text-sm text-[var(--fg-secondary)] mb-3">Control computer mouse via hand gestures through webcam using Python and OpenCV.</p>
                             <div class="mt-3"><span class="skill-tag text-xs">Python</span></div>
@@ -1086,6 +1495,55 @@
                             <p class="text-sm text-[var(--fg-secondary)] mb-3">Chatbot suggesting doctors based on fee range and symptoms in Bangladesh.</p>
                             <div class="mt-3"><span class="skill-tag text-xs">Chatbot</span></div>
                         </a>
+
+                        <a href="https://evanaxander.github.io/Pen-Line-Football/" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/pen-line-football.jpg" alt="Pen-Line Football screenshot">
+                            <h4 class="font-semibold mb-2">Pen-Line Football</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">A hand-drawn, notebook-style football game for one or two players, playable in the browser.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">HTML</span><span class="skill-tag text-xs">JavaScript</span></div>
+                        </a>
+                        <a href="https://evanaxander.github.io/Football-tactics-webapp/" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/pitch-architect.jpg" alt="Pitch Architect screenshot">
+                            <h4 class="font-semibold mb-2">Pitch Architect</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">Drag players around a pitch to draw up football tactics and formations.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">JavaScript</span></div>
+                        </a>
+                        <a href="https://evanaxander.github.io/Wedding-Expenses/" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/wedding-budget.jpg" alt="Wedding Budget Planner screenshot">
+                            <h4 class="font-semibold mb-2">Wedding Budget Planner</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">A single-page wedding budget tracker with categories, totals and printing.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">HTML</span><span class="skill-tag text-xs">JavaScript</span></div>
+                        </a>
+                        <a href="https://evanaxander.github.io/English-Exam-Taker/" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/english-exam.jpg" alt="English Proficiency Exam screenshot">
+                            <h4 class="font-semibold mb-2">English Proficiency Exam</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">An online exam with audio recording, reading comprehension and an examiner dashboard.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">HTML</span><span class="skill-tag text-xs">JavaScript</span></div>
+                        </a>
+                        <a href="https://github.com/Evanaxander/Spatial-Detection-of-Slums-in-Dhaka" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/slum-detection.jpg" alt="Slum Detection in Dhaka screenshot">
+                            <h4 class="font-semibold mb-2">Slum Detection in Dhaka</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">Detecting informal settlements from satellite imagery with spatial heatmaps.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">Python</span><span class="skill-tag text-xs">Computer vision</span></div>
+                        </a>
+                        <a href="https://github.com/Evanaxander/Inventory-Supply-Chain-Analysis-Power-BI-" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/powerbi-inventory.jpg" alt="Inventory &amp;amp; Supply Chain Dashboard screenshot">
+                            <h4 class="font-semibold mb-2">Inventory &amp; Supply Chain Dashboard</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">A Power BI report on warehouse utilisation, inventory turnover, lead times and backorders.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">Power BI</span></div>
+                        </a>
+                        <a href="https://evanaxander.github.io/cloth/" target="_blank" class="card p-6 block project-item" data-category="tools">
+                            <img class="shot" loading="lazy" src="assets/shots/fabric-strategy.jpg" alt="Fabric Market Strategy Site screenshot">
+                            <h4 class="font-semibold mb-2">Fabric Market Strategy Site</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">A one-page market blueprint for taking a wholesale fabric business online.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">HTML</span><span class="skill-tag text-xs">Charts</span></div>
+                        </a>
+                        <div class="card p-6 project-item" data-category="tools">
+                            
+                            <h4 class="font-semibold mb-2">Client &amp; Personal Sites</h4>
+                            <p class="text-sm text-[var(--fg-secondary)] mb-3">Portfolio, architecture-studio and wedding-invitation sites built for friends, family and clients.</p>
+                            <div class="mt-3 flex flex-wrap gap-1"><span class="skill-tag text-xs">HTML</span><span class="skill-tag text-xs">CSS</span><span class="skill-tag gold text-xs">JavaScript</span></div>
+                        </div>
 
                         <!-- Road Accident -->
                         <a href="https://github.com/Evanaxander/Predicting-Road-Accident-Risk-" target="_blank" class="card p-6 reveal block project-item" data-category="tools" style="transition-delay: 0.6s;">
